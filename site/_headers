@@ -1,0 +1,3 @@
+# Cloudflare Pages / Netlify: keep daily.json fresh; everything else can cache.
+/daily.json
+  Cache-Control: public, max-age=60

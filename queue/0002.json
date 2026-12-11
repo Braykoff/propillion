@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "flight": 2,
+  "date": "2026-12-10",
+  "next_expected": "2026-12-11T00:00:00-08:00",
+  "prompts": [
+    {
+      "id": "I1-pressure-unit",
+      "text": "Name a unit of pressure.",
+      "category": "physics",
+      "kind": "single",
+      "answers": [
+        { "answer": "psi", "tier": "vapor", "aliases": ["psia", "psig", "psid", "pounds per square inch", "pound per square inch", "lbf/in2"] },
+        { "answer": "pascal", "tier": "vapor", "aliases": ["pa", "kpa", "mpa", "hpa", "gpa", "pascals", "kilopascal", "megapascal", "hectopascal"] },
+        { "answer": "torr", "tier": "overexpanded", "aliases": ["torrs"] },
+        { "answer": "bar", "tier": "nominal", "aliases": ["bars", "mbar", "millibar", "kbar", "barg", "bara"] },
+        { "answer": "atmosphere", "tier": "nominal", "aliases": ["atm", "atmospheres", "standard atmosphere"] },
+        { "answer": "mmhg", "tier": "nominal", "aliases": ["millimeters of mercury", "millimetres of mercury", "mm hg", "millimeter of mercury"] },
+        { "answer": "inhg", "tier": "hotfire", "aliases": ["inches of mercury", "inch of mercury", "in hg"] },
+        { "answer": "ksi", "tier": "hotfire", "aliases": ["kips per square inch"] },
+        { "answer": "technical atmosphere", "tier": "hotfire", "aliases": ["at", "kgf/cm²", "kg/cm2", "kilogram force per square centimeter"] },
+        { "answer": "inches of water", "tier": "hotfire", "aliases": ["inh2o", "in h2o", "inch of water", "inches water column", "water column", "in wc"] },
+        { "answer": "psf", "tier": "hotfire", "aliases": ["pounds per square foot", "lb/ft2"] },
+        { "answer": "barye", "tier": "deepthrottle", "aliases": ["dyn/cm2", "dyne per square centimeter", "ba"] },
+        { "answer": "centimeters of water", "tier": "deepthrottle", "aliases": ["cmh2o", "cm h2o", "centimetre of water", "centimeter of water"] },
+        { "answer": "micron of mercury", "tier": "deepthrottle", "aliases": ["micron", "microns", "millitorr"] },
+        { "answer": "pièze", "tier": "gem", "aliases": ["pz"],
+          "story": "the pressure unit of the old french metre-tonne-second system, exactly one kilopascal." }
+      ],
+      "rejections": [
+        { "match": ["newton", "newtons", "n", "lbf", "pound force"], "message": "that's force. pressure is force per area." },
+        { "match": ["joule", "joules"], "message": "that's energy." }
+      ]
+    },
+    {
+      "id": "A5-hypergolic-pair",
+      "text": "Name a hypergolic propellant pair (fuel + oxidizer).",
+      "category": "propellants",
+      "kind": "pair",
+      "answers": [
+        { "answer": ["hydrazine", "nitrogen tetroxide"], "tier": "vapor",
+          "aliases": [["n2h4"], ["nto", "n2o4", "dinitrogen tetroxide"]] },
+        { "answer": ["chlorine trifluoride", "*"], "tier": "overexpanded",
+          "aliases": [["clf3", "ctf"], []] },
+        { "answer": ["mmh", "nitrogen tetroxide"], "tier": "nominal",
+          "aliases": [["monomethylhydrazine", "monomethyl hydrazine"], ["nto", "n2o4", "dinitrogen tetroxide"]] },
+        { "answer": ["udmh", "nitrogen tetroxide"], "tier": "nominal",
+          "aliases": [["unsymmetrical dimethylhydrazine", "unsymmetrical dimethyl hydrazine"], ["nto", "n2o4", "dinitrogen tetroxide"]] },
+        { "answer": ["aerozine 50", "nitrogen tetroxide"], "tier": "hotfire",
+          "aliases": [["a50", "aerozine"], ["nto", "n2o4", "dinitrogen tetroxide"]] },
+        { "answer": ["udmh", "red fuming nitric acid"], "tier": "hotfire",
+          "aliases": [["unsymmetrical dimethylhydrazine"], ["rfna", "irfna", "nitric acid"]] },
+        { "answer": ["tea-teb", "liquid oxygen"], "tier": "hotfire",
+          "aliases": [["teateb", "tea", "triethylaluminum triethylborane"], ["lox", "oxygen", "o2"]] },
+        { "answer": ["aniline", "nitric acid"], "tier": "deepthrottle",
+          "aliases": [[], ["rfna", "irfna", "wfna", "red fuming nitric acid", "white fuming nitric acid"]] },
+        { "answer": ["furfuryl alcohol", "nitric acid"], "tier": "deepthrottle",
+          "aliases": [["furfuryl"], ["rfna", "irfna", "wfna", "red fuming nitric acid", "white fuming nitric acid"]] },
+        { "answer": ["xylidine", "nitric acid"], "tier": "deepthrottle",
+          "aliases": [["tonka", "tonka 250"], ["rfna", "irfna", "wfna", "red fuming nitric acid", "white fuming nitric acid"]] },
+        { "answer": ["hydrazine", "hydrogen peroxide"], "tier": "deepthrottle",
+          "aliases": [["n2h4"], ["h2o2", "htp", "peroxide"]] },
+        { "answer": ["liquid fluorine", "liquid hydrogen"], "tier": "gem",
+          "aliases": [["fluorine", "f2", "lf2"], ["hydrogen", "lh2", "h2"]],
+          "story": "fluorine is so reactive that it lights hydrogen on contact, and both are cryogenic." }
+      ],
+      "rejections": [
+        { "match": ["lox ethanol", "liquid oxygen ethanol", "ethanol lox", "lox alcohol", "lox kerosene", "lox rp1", "lox rp 1", "rp1 lox", "rp 1 lox", "lox methane", "methane lox", "lox hydrogen", "lox lh2", "lh2 lox", "lox ipa", "nitrous ethanol", "n2o ethanol"],
+          "message": "not hypergolic: that pair needs an igniter." }
+      ]
+    },
+    {
+      "id": "B1-power-cycle",
+      "text": "Name a liquid rocket engine power cycle.",
+      "category": "engine",
+      "kind": "single",
+      "answers": [
+        { "answer": "gas generator", "tier": "vapor", "aliases": ["gas generator cycle", "gg", "open cycle"] },
+        { "answer": "pressure fed", "tier": "vapor", "aliases": ["pressure fed cycle", "pressure feed", "pressurized"] },
+        { "answer": "full flow staged combustion", "tier": "overexpanded", "aliases": ["ffsc", "full flow", "full flow staged"] },
+        { "answer": "staged combustion", "tier": "nominal", "aliases": ["closed cycle", "staged combustion cycle"] },
+        { "answer": "expander", "tier": "nominal", "aliases": ["expander cycle", "closed expander"] },
+        { "answer": "electric pump fed", "tier": "hotfire", "aliases": ["electric pump", "electric pump cycle", "battery fed", "electric turbopump"] },
+        { "answer": "oxidizer rich staged combustion", "tier": "hotfire", "aliases": ["ox rich staged combustion", "orsc", "oxygen rich staged combustion"] },
+        { "answer": "fuel rich staged combustion", "tier": "hotfire", "aliases": ["frsc"] },
+        { "answer": "blowdown", "tier": "hotfire", "aliases": ["blow down", "blowdown cycle"] },
+        { "answer": "expander bleed", "tier": "deepthrottle", "aliases": ["open expander", "bleed expander", "expander bleed cycle"] },
+        { "answer": "dual expander", "tier": "deepthrottle", "aliases": ["dual expander cycle"] },
+        { "answer": "piston pump fed", "tier": "deepthrottle", "aliases": ["piston pump"] },
+        { "answer": "combustion tap off", "tier": "gem", "aliases": ["tap off", "tapoff", "tap off cycle"],
+          "story": "it bleeds hot gas from the main chamber to spin the turbine. it flew on blue origin's be-3 and was tested on the j-2s." }
+      ],
+      "rejections": [
+        { "match": ["turbopump", "pump", "turbo pump"], "message": "that's a component. name the cycle." },
+        { "match": ["aerospike"], "message": "that's a nozzle." },
+        { "match": ["regenerative", "regen", "regenerative cooling"], "message": "that's a cooling method." }
+      ]
+    },
+    {
+      "id": "E2-valve-type",
+      "text": "Name a type of valve used in a rocket feed system or GSE (brands don't count).",
+      "category": "feed",
+      "kind": "single",
+      "answers": [
+        { "answer": "ball valve", "tier": "vapor", "aliases": ["ball", "ball valves"] },
+        { "answer": "solenoid valve", "tier": "vapor", "aliases": ["solenoid", "sol", "solenoid valves"] },
+        { "answer": "check valve", "tier": "nominal", "aliases": ["check", "non return valve", "one way valve"] },
+        { "answer": "relief valve", "tier": "nominal", "aliases": ["pressure relief valve", "prv", "safety valve", "rv"] },
+        { "answer": "needle valve", "tier": "nominal", "aliases": ["needle"] },
+        { "answer": "butterfly valve", "tier": "nominal", "aliases": ["butterfly"] },
+        { "answer": "gate valve", "tier": "nominal", "aliases": ["gate"] },
+        { "answer": "globe valve", "tier": "nominal", "aliases": ["globe"] },
+        { "answer": "poppet valve", "tier": "hotfire", "aliases": ["poppet"] },
+        { "answer": "motorized valve", "tier": "hotfire", "aliases": ["mov", "motor operated valve", "motorized ball valve", "electric valve"] },
+        { "answer": "pneumatic valve", "tier": "hotfire", "aliases": ["pneumatically actuated valve", "air actuated valve", "pneumatic ball valve", "actuated ball valve"] },
+        { "answer": "three way valve", "tier": "hotfire", "aliases": ["3 way valve", "3 way", "three way", "diverter valve"] },
+        { "answer": "plug valve", "tier": "hotfire", "aliases": ["plug"] },
+        { "answer": "sleeve valve", "tier": "deepthrottle", "aliases": ["sleeve"] },
+        { "answer": "excess flow valve", "tier": "deepthrottle", "aliases": ["excess flow"] },
+        { "answer": "cryogenic valve", "tier": "deepthrottle", "aliases": ["extended bonnet valve", "extended bonnet"] },
+        { "answer": "diaphragm valve", "tier": "deepthrottle", "aliases": ["diaphragm"] },
+        { "answer": "pyro valve", "tier": "gem", "aliases": ["pyrovalve", "squib valve", "pyrotechnic valve", "explosive valve", "explosively actuated valve"],
+          "story": "a tiny charge opens it (or slams it shut) exactly once. until then it's perfectly leak-tight." }
+      ],
+      "rejections": [
+        { "match": ["regulator", "pressure regulator", "reg"], "message": "close, but a regulator isn't a valve type here." },
+        { "match": ["swagelok", "marotta", "parker", "asco", "whitey"], "message": "that's a brand. which kind of valve?" },
+        { "match": ["valve", "valves"], "message": "which kind of valve?" }
+      ]
+    },
+    {
+      "id": "D3-nozzle-type",
+      "text": "Name a type of rocket nozzle.",
+      "category": "chamber",
+      "kind": "single",
+      "answers": [
+        { "answer": "converging-diverging", "tier": "vapor", "aliases": ["de laval", "de laval nozzle", "convergent divergent"] },
+        { "answer": "bell", "tier": "vapor", "aliases": ["bell nozzle", "contoured bell"] },
+        { "answer": "conical", "tier": "vapor", "aliases": ["cone", "conical nozzle", "cone nozzle"] },
+        { "answer": "aerospike", "tier": "overexpanded", "aliases": ["aerospike nozzle", "annular aerospike", "toroidal aerospike", "spike"] },
+        { "answer": "dual bell", "tier": "nominal", "aliases": ["dual bell nozzle"] },
+        { "answer": "plug", "tier": "nominal", "aliases": ["plug nozzle"] },
+        { "answer": "extendible nozzle", "tier": "nominal", "aliases": ["extendable nozzle", "extending nozzle", "nozzle extension"] },
+        { "answer": "expansion-deflection", "tier": "hotfire", "aliases": ["ed nozzle", "e d nozzle", "expansion deflection nozzle"] },
+        { "answer": "linear aerospike", "tier": "hotfire", "aliases": ["linear spike", "linear plug"] },
+        { "answer": "truncated ideal contour", "tier": "hotfire", "aliases": ["tic", "truncated ideal", "ideal contour", "ideal nozzle"] },
+        { "answer": "thrust-optimized parabolic", "tier": "hotfire", "aliases": ["top", "top nozzle", "parabolic", "parabolic bell"] },
+        { "answer": "minimum-length nozzle", "tier": "deepthrottle", "aliases": ["mln", "minimum length", "method of characteristics"] },
+        { "answer": "scarfed nozzle", "tier": "deepthrottle", "aliases": ["scarfed"] },
+        { "answer": "rao nozzle", "tier": "gem", "aliases": ["rao", "rao bell", "rao contour", "rao optimum"],
+          "story": "g.v.r. rao's 1958 method for the thrust-optimized bell contour. it's still how most bells are drawn." }
+      ],
+      "rejections": [
+        { "match": ["venturi"], "message": "a venturi is a flow meter: the nozzle's cousin." },
+        { "match": ["nozzle"], "message": "which kind of nozzle?" }
+      ]
+    },
+    {
+      "id": "H2-seal-type",
+      "text": "Name a type of seal used in rocket plumbing or engine joints.",
+      "category": "fabrication",
+      "kind": "single",
+      "answers": [
+        { "answer": "o-ring", "tier": "vapor", "aliases": ["oring", "o rings", "orings"] },
+        { "answer": "ptfe tape", "tier": "vapor", "aliases": ["teflon tape", "thread tape", "plumbers tape", "plumber's tape"] },
+        { "answer": "gasket", "tier": "nominal", "aliases": ["gaskets"] },
+        { "answer": "crush washer", "tier": "nominal", "aliases": ["crush washers", "copper crush washer", "sealing washer"] },
+        { "answer": "thread sealant", "tier": "nominal", "aliases": ["pipe dope", "thread compound", "pipe sealant", "dope"] },
+        { "answer": "backup ring", "tier": "nominal", "aliases": ["back up ring", "backup rings"] },
+        { "answer": "face seal", "tier": "hotfire", "aliases": ["face seals", "o-ring face seal"] },
+        { "answer": "spring-energized seal", "tier": "hotfire", "aliases": ["spring energised seal", "spring seal"] },
+        { "answer": "metal c-seal", "tier": "hotfire", "aliases": ["c-seal"] },
+        { "answer": "metal e-seal", "tier": "hotfire", "aliases": ["e-seal"] },
+        { "answer": "metal v-seal", "tier": "hotfire", "aliases": ["v-seal"] },
+        { "answer": "lip seal", "tier": "hotfire", "aliases": ["lip seals"] },
+        { "answer": "packing", "tier": "hotfire", "aliases": ["valve stem packing", "stem packing", "gland packing"] },
+        { "answer": "copper gasket", "tier": "hotfire", "aliases": ["copper seal"] },
+        { "answer": "bonded seal", "tier": "hotfire", "aliases": ["bonded washer", "dowty seal"] },
+        { "answer": "knife-edge seal", "tier": "deepthrottle", "aliases": ["knife edge"] },
+        { "answer": "bellows seal", "tier": "deepthrottle", "aliases": ["bellows"] },
+        { "answer": "spiral wound gasket", "tier": "deepthrottle", "aliases": ["spiral wound"] },
+        { "answer": "kammprofile gasket", "tier": "deepthrottle", "aliases": ["kammprofile"] },
+        { "answer": "labyrinth seal", "tier": "gem", "aliases": ["labyrinth", "labyrinth seals"],
+          "story": "a maze of tiny teeth that never touches the spinning shaft. it just makes leaking very hard. turbopumps depend on them." }
+      ],
+      "rejections": [
+        { "match": ["krytox", "grease", "lubricant", "vacuum grease"], "message": "that's a lubricant, not a seal." },
+        { "match": ["duct tape"], "message": "please no." }
+      ]
+    },
+    {
+      "id": "G1-test-stand-sensor",
+      "text": "Name a sensor you'd put on a liquid rocket engine test stand.",
+      "category": "instrumentation",
+      "kind": "single",
+      "answers": [
+        { "answer": "pressure transducer", "tier": "vapor", "aliases": ["pt", "pressure sensor", "transducer", "pressure transmitter"] },
+        { "answer": "thermocouple", "tier": "vapor", "aliases": ["tc", "thermocouples"] },
+        { "answer": "load cell", "tier": "vapor", "aliases": ["lc", "load cells", "force sensor"] },
+        { "answer": "rtd", "tier": "nominal", "aliases": ["resistance temperature detector", "platinum rtd", "pt100"] },
+        { "answer": "flow meter", "tier": "nominal", "aliases": ["flowmeter", "flow sensor"] },
+        { "answer": "accelerometer", "tier": "nominal", "aliases": ["accel", "vibration sensor"] },
+        { "answer": "strain gauge", "tier": "nominal", "aliases": ["strain gage"] },
+        { "answer": "high-speed camera", "tier": "nominal", "aliases": ["camera", "video camera", "high speed video"] },
+        { "answer": "pressure gauge", "tier": "nominal", "aliases": ["gauge", "dial gauge", "pressure gage"] },
+        { "answer": "turbine flow meter", "tier": "hotfire", "aliases": ["turbine flowmeter", "turbine meter"] },
+        { "answer": "coriolis flow meter", "tier": "hotfire", "aliases": ["coriolis", "coriolis meter", "coriolis flowmeter"] },
+        { "answer": "lvdt", "tier": "hotfire", "aliases": ["position sensor", "linear variable differential transformer", "potentiometer", "encoder", "valve position sensor"] },
+        { "answer": "microphone", "tier": "hotfire", "aliases": ["acoustic sensor", "mic"] },
+        { "answer": "dynamic pressure sensor", "tier": "hotfire", "aliases": ["high frequency pressure transducer", "dynamic pt", "piezoelectric pressure sensor", "high speed pt"] },
+        { "answer": "capacitive level sensor", "tier": "hotfire", "aliases": ["level sensor", "capacitance probe", "liquid level sensor"] },
+        { "answer": "thermistor", "tier": "hotfire", "aliases": ["thermistors"] },
+        { "answer": "pyrometer", "tier": "deepthrottle", "aliases": ["ir thermometer", "infrared thermometer", "thermal camera", "ir camera", "infrared camera"] },
+        { "answer": "venturi flow meter", "tier": "deepthrottle", "aliases": ["venturi", "venturi meter"] },
+        { "answer": "photodiode", "tier": "deepthrottle", "aliases": ["flame detector", "uv flame detector", "optical sensor", "light sensor"] },
+        { "answer": "gas detector", "tier": "deepthrottle", "aliases": ["oxygen sensor", "o2 sensor", "oxygen monitor", "hydrocarbon detector"] },
+        { "answer": "heat flux gauge", "tier": "gem", "aliases": ["gardon gauge", "heat flux sensor", "heat flux gage", "schmidt boelter gauge"],
+          "story": "a thin constantan disc on a copper heat sink. heat flux goes in and a millivolt signal comes out." }
+      ],
+      "rejections": [
+        { "match": ["daq", "data acquisition"], "message": "that's what reads the sensors. name a sensor." }
+      ]
+    }
+  ]
+}

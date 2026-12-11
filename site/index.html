@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Propillion · the daily flight</title>
+  <meta name="description" content="Seven prompts a day, same for everyone. Rare answers fly you higher. Obvious ones barely clear the tower.">
+  <meta name="theme-color" content="#07070f">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Silkscreen-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-view="loading">
+  <div id="stage" aria-hidden="true">
+    <canvas id="sky"></canvas>
+    <canvas id="fx"></canvas>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+    <div id="flash" class="flash"></div>
+  </div>
+
+  <header id="hud" class="hud" hidden>
+    <div class="pod"><div class="pod-label">ALTITUDE</div><div class="pod-num" id="hud-alt">0 m</div></div>
+    <div class="hud-mid"><div class="dots" id="hud-dots"></div><div class="hud-round" id="hud-round">ON THE PAD</div></div>
+    <div class="pod pod-right"><div class="pod-label">SCORE</div><div class="pod-num" id="hud-score">0</div></div>
+  </header>
+
+  <nav class="corner" aria-label="Game options">
+    <button type="button" class="icon-btn" id="btn-sound" aria-label="Toggle sound" aria-pressed="true">♪</button>
+    <button type="button" class="icon-btn" id="btn-help" aria-label="How to play">?</button>
+    <button type="button" class="icon-btn" id="btn-settings" aria-label="Settings">⚙</button>
+  </nav>
+
+  <main>
+    <section id="screen-loading" class="screen screen-center">
+      <p class="boot">chilling down<span class="dots-anim">…</span></p>
+    </section>
+
+    <section id="screen-error" class="screen screen-center" hidden>
+      <div class="panel panel-small">
+        <p class="logo logo-small">PROPILLION</p>
+        <p id="error-msg" class="error-msg">today's flight hasn't rolled out yet. check back soon.</p>
+        <button type="button" class="btn primary" id="btn-retry">RETRY</button>
+      </div>
+    </section>
+
+    <section id="screen-intro" class="screen intro" hidden>
+      <div class="intro-inner">
+        <h1 class="logo">PROPILLION</h1>
+        <p class="tagline">propulsion themed krillion</p>
+        <p class="intro-flight" id="intro-flight"></p>
+        <p class="intro-notice" id="intro-notice" hidden></p>
+        <details class="howto">
+          <summary>how to play</summary>
+          <ul>
+            <li>7 prompts a day.</li>
+            <li>25 seconds to name one thing.</li>
+            <li>rare answers fly higher, obvious ones barely clear the tower.</li>
+            <li>every point climbs 262.5 m.</li>
+          </ul>
+        </details>
+        <button type="button" class="btn primary btn-begin" id="btn-begin">▲ BEGIN COUNTDOWN ▲</button>
+      </div>
+    </section>
+
+    <section id="screen-play" class="screen play" hidden>
+      <div class="prompt-card" id="prompt-card">
+        <div class="prompt-label" id="prompt-label">BURN 1 OF 7</div>
+        <p class="prompt-text" id="prompt-text"></p>
+        <div class="prompt-hint">▲ rarer answers fly higher ▲</div>
+      </div>
+
+      <div class="reveal" id="reveal" hidden></div>
+
+      <div class="dock">
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <label for="answer" class="sr-only">Your answer</label>
+          <input id="answer" name="answer" type="text" placeholder="name one thing…" maxlength="80"
+                 autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+          <button type="submit" class="btn primary" id="btn-fire">FIRE</button>
+        </form>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <div class="burn" id="burn">
+          <div class="burn-label">BURN</div>
+          <div class="burn-track"><div class="burn-fill" id="burn-fill"></div></div>
+          <div class="burn-secs" id="burn-secs">25.0 s</div>
+        </div>
+        <button type="button" class="btn primary btn-next" id="btn-next" hidden>CLIMB ▲</button>
+      </div>
+    </section>
+
+    <section id="screen-results" class="screen results" hidden>
+      <div class="results-inner" id="results"></div>
+    </section>
+  </main>
+
+  <div id="stamp" class="stamp" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+  <dialog id="dlg-help" class="dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title">HOW TO PLAY</h2><button type="button" class="icon-btn" data-close aria-label="Close">×</button></div>
+    <ul class="help-list">
+      <li>Seven prompts a day, the same for everyone. Each one asks you to <b>name one thing</b> in a category.</li>
+      <li>You get <b>25 seconds of burn time</b> per prompt. Type an answer and hit <b>FIRE</b>. Wrong answers can be retried until burnout.</li>
+      <li>Every accepted answer has a rarity tier. <b>Obvious answers barely count. Obscure-but-correct answers score big.</b></li>
+      <li>Every point lifts the rocket 262.5 m. 381 points crosses the Kármán line into space. A perfect 700 reaches apogee at 183.75 km.</li>
+      <li>One flight per day, no recycles. Your results stay in this browser.</li>
+    </ul>
+    <table class="tier-table"><tbody id="help-tiers"></tbody></table>
+    <p class="muted">honor code: the answers are in a public file. please don't look.</p>
+    <p class="muted">inspired by <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a>.</p>
+  </dialog>
+
+  <dialog id="dlg-settings" class="dialog" aria-labelledby="settings-title">
+    <div class="dialog-head"><h2 id="settings-title">SETTINGS</h2><button type="button" class="icon-btn" data-close aria-label="Close">×</button></div>
+    <form id="settings-form" class="settings" method="dialog">
+      <label><input type="checkbox" name="sound"> <span><b>Sound</b><small>synthesized blips and rumbles</small></span></label>
+      <label><input type="checkbox" name="corrections"> <span><b>Answer corrections</b><small>near-miss spellings need a second submit to confirm</small></span></label>
+      <label><input type="checkbox" name="clearRejected"> <span><b>Clear rejected entries</b><small>empty the box after a wrong answer</small></span></label>
+      <label><input type="checkbox" name="shareLink"> <span><b>Share link</b><small>add the site link under shared results</small></span></label>
+      <label><input type="checkbox" name="lowPower"> <span><b>Low-power mode</b><small>fewer particles, no shake</small></span></label>
+      <label><input type="checkbox" name="colorblind"> <span><b>Colorblind mode</b><small>shape glyphs on every tier, safer colors</small></span></label>
+      <label class="select"><span><b>Units</b><small>altitude display</small></span>
+        <select name="units"><option value="m">metric (m / km)</option><option value="ft">feet</option></select>
+      </label>
+    </form>
+    <p class="muted">your history lives only in this browser. clearing site data resets it.</p>
+  </dialog>
+</body>
+</html>

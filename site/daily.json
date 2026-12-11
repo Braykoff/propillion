@@ -1,0 +1,239 @@
+{
+  "format": 1,
+  "flight": 1,
+  "date": "2026-12-09",
+  "next_expected": "2026-12-10T00:00:00-08:00",
+  "prompts": [
+    {
+      "id": "B2-engine-part",
+      "text": "Name a part of a liquid rocket engine.",
+      "category": "engine",
+      "kind": "single",
+      "answers": [
+        { "answer": "nozzle", "tier": "vapor", "aliases": ["nozzle bell", "exhaust nozzle", "bell"] },
+        { "answer": "combustion chamber", "tier": "vapor", "aliases": ["chamber", "thrust chamber", "combustor", "tca", "thrust chamber assembly"] },
+        { "answer": "injector", "tier": "vapor", "aliases": ["injector head", "injector plate"] },
+        { "answer": "throat", "tier": "nominal", "aliases": ["nozzle throat"] },
+        { "answer": "igniter", "tier": "nominal", "aliases": ["ignitor", "spark igniter", "spark plug"] },
+        { "answer": "turbopump", "tier": "nominal", "aliases": ["turbo pump", "pump", "turbopumps"] },
+        { "answer": "main valve", "tier": "nominal", "aliases": ["main propellant valve", "mpv", "main valves", "valve", "valves"] },
+        { "answer": "manifold", "tier": "nominal", "aliases": ["propellant manifold", "injector manifold"] },
+        { "answer": "regenerative cooling channels", "tier": "hotfire", "aliases": ["cooling channels", "regen channels", "cooling jacket", "regen jacket", "coolant channels", "regenerative cooling jacket"] },
+        { "answer": "gimbal", "tier": "hotfire", "aliases": ["gimbal mount", "gimbal joint", "gimbal bearing"] },
+        { "answer": "injector faceplate", "tier": "hotfire", "aliases": ["faceplate", "face plate", "injector face"] },
+        { "answer": "baffles", "tier": "hotfire", "aliases": ["baffle", "injector baffles"] },
+        { "answer": "thrust plate", "tier": "hotfire", "aliases": ["thrust mount", "thrust frame", "thrust structure"] },
+        { "answer": "injector dome", "tier": "hotfire", "aliases": ["dome", "oxidizer dome", "fuel dome"] },
+        { "answer": "throat insert", "tier": "deepthrottle", "aliases": ["graphite insert", "graphite throat insert", "graphite throat"] },
+        { "answer": "augmented spark igniter", "tier": "deepthrottle", "aliases": ["asi", "torch igniter", "torch"] },
+        { "answer": "film cooling ring", "tier": "deepthrottle", "aliases": ["film coolant ring", "film cooling manifold", "film ring"] },
+        { "answer": "nozzle extension", "tier": "deepthrottle", "aliases": ["radiative nozzle extension", "radiation cooled extension"] },
+        { "answer": "heat exchanger", "tier": "deepthrottle", "aliases": ["hex", "pressurant heat exchanger"] },
+        { "answer": "acoustic cavity", "tier": "gem", "aliases": ["acoustic cavities", "helmholtz resonator", "helmholtz resonators", "acoustic resonator"],
+          "story": "tuned pockets around the injector face that soak up the pressure waves that drive combustion instability." }
+      ],
+      "rejections": [
+        { "match": ["fin", "fins", "nose cone", "nosecone", "nose"], "message": "that's the vehicle, not the engine." },
+        { "match": ["copv", "tank", "tanks", "pressurant tank"], "message": "that's the feed system, not the engine." }
+      ]
+    },
+    {
+      "id": "A1-oxidizer",
+      "text": "Name an oxidizer that has been used in a liquid rocket engine.",
+      "category": "propellants",
+      "kind": "single",
+      "answers": [
+        { "answer": "liquid oxygen", "tier": "vapor", "aliases": ["lox", "lo2", "oxygen", "o2", "gox", "gaseous oxygen"] },
+        { "answer": "chlorine trifluoride", "tier": "overexpanded", "aliases": ["clf3", "ctf", "chlorine triflouride"] },
+        { "answer": "nitrous oxide", "tier": "nominal", "aliases": ["n2o", "nitrous", "nos", "laughing gas"] },
+        { "answer": "hydrogen peroxide", "tier": "nominal", "aliases": ["h2o2", "htp", "high test peroxide", "peroxide"] },
+        { "answer": "nitrogen tetroxide", "tier": "hotfire", "aliases": ["nto", "n2o4", "dinitrogen tetroxide", "nitrogen tetraoxide"] },
+        { "answer": "red fuming nitric acid", "tier": "hotfire", "aliases": ["rfna", "irfna", "inhibited red fuming nitric acid", "nitric acid", "hno3"] },
+        { "answer": "mixed oxides of nitrogen", "tier": "hotfire", "aliases": ["mon", "mon3", "mon 3", "mon25", "mon 25"] },
+        { "answer": "liquid fluorine", "tier": "deepthrottle", "aliases": ["fluorine", "f2", "lf2"] },
+        { "answer": "flox", "tier": "deepthrottle", "aliases": ["fluorine oxygen mixture", "fluorine lox"] },
+        { "answer": "white fuming nitric acid", "tier": "deepthrottle", "aliases": ["wfna"] },
+        { "answer": "oxygen difluoride", "tier": "deepthrottle", "aliases": ["of2"] },
+        { "answer": "tetranitromethane", "tier": "gem", "aliases": ["tnm"],
+          "story": "used in some of valentin glushko's earliest soviet engines in the 1930s." }
+      ],
+      "rejections": [
+        { "match": ["ammonium perchlorate", "ap", "potassium nitrate", "kno3", "nitrocellulose", "potassium perchlorate"], "message": "that's a solid-propellant oxidizer. liquids only." },
+        { "match": ["air", "atmosphere"], "message": "air-breathers aren't rockets." }
+      ]
+    },
+    {
+      "id": "C1-injector-element",
+      "text": "Name a type of injector element.",
+      "category": "injectors",
+      "kind": "single",
+      "answers": [
+        { "answer": "impinging", "tier": "vapor", "aliases": ["impinging jet", "impingement", "impinging injector"] },
+        { "answer": "showerhead", "tier": "vapor", "aliases": ["shower head", "showerhead injector", "non impinging"] },
+        { "answer": "pintle", "tier": "overexpanded", "aliases": ["pintle injector"] },
+        { "answer": "unlike doublet", "tier": "nominal", "aliases": ["unlike impinging doublet", "unlike impinging", "doublet", "fuel oxidizer doublet"] },
+        { "answer": "like doublet", "tier": "nominal", "aliases": ["like on like", "like on like doublet", "like impinging doublet", "self impinging"] },
+        { "answer": "coaxial", "tier": "nominal", "aliases": ["shear coaxial", "coax", "coaxial shear", "coaxial injector"] },
+        { "answer": "swirl coaxial", "tier": "nominal", "aliases": ["coaxial swirl", "swirl coax"] },
+        { "answer": "triplet", "tier": "hotfire", "aliases": ["triplets", "unlike triplet"] },
+        { "answer": "pentad", "tier": "hotfire", "aliases": ["pentads", "unlike pentad"] },
+        { "answer": "simplex swirl", "tier": "hotfire", "aliases": ["swirl", "pressure swirl", "simplex", "swirler"] },
+        { "answer": "splash plate", "tier": "deepthrottle", "aliases": ["splashplate"] },
+        { "answer": "premix", "tier": "deepthrottle", "aliases": ["premixed", "pre mix"] },
+        { "answer": "vortex", "tier": "deepthrottle", "aliases": ["vortex injector"] },
+        { "answer": "gas centered swirl coaxial", "tier": "deepthrottle", "aliases": ["gcsc", "gas centered swirl coax"] },
+        { "answer": "quadlet", "tier": "deepthrottle", "aliases": ["like on like quadlet", "quadlets"] },
+        { "answer": "platelet", "tier": "gem", "aliases": ["platelets", "platelet injector"],
+          "story": "stacks of thin photo-etched plates, bonded together to form thousands of tiny passages." }
+      ],
+      "rejections": [
+        { "match": ["orifice", "orifices", "drilled hole", "drilled holes", "hole", "holes"], "message": "every element has orifices. which pattern?" },
+        { "match": ["spray nozzle", "nozzle", "spray"], "message": "be more specific: which element?" }
+      ]
+    },
+    {
+      "id": "E1-pid-component",
+      "text": "Name a component you'd find on the P&ID of a pressure-fed liquid rocket.",
+      "category": "feed",
+      "kind": "single",
+      "answers": [
+        { "answer": "valve", "tier": "vapor", "aliases": ["valves"] },
+        { "answer": "tank", "tier": "vapor", "aliases": ["tanks", "propellant tank"] },
+        { "answer": "pressure transducer", "tier": "vapor", "aliases": ["pt", "pressure sensor", "transducer", "pressure transmitter"] },
+        { "answer": "regulator", "tier": "nominal", "aliases": ["pressure regulator", "reg"] },
+        { "answer": "check valve", "tier": "nominal", "aliases": ["check", "non return valve", "one way valve"] },
+        { "answer": "relief valve", "tier": "nominal", "aliases": ["prv", "pressure relief valve", "safety valve", "rv"] },
+        { "answer": "copv", "tier": "nominal", "aliases": ["composite overwrapped pressure vessel", "pressurant bottle", "pressurant tank"] },
+        { "answer": "quick disconnect", "tier": "nominal", "aliases": ["qd", "quick connect", "quick disconnects"] },
+        { "answer": "solenoid valve", "tier": "nominal", "aliases": ["solenoid", "sol"] },
+        { "answer": "thermocouple", "tier": "nominal", "aliases": ["tc"] },
+        { "answer": "burst disk", "tier": "nominal", "aliases": ["burst disc", "rupture disk", "rupture disc"] },
+        { "answer": "ball valve", "tier": "hotfire", "aliases": ["ball valves"] },
+        { "answer": "dome loaded regulator", "tier": "hotfire", "aliases": ["dome regulator", "dome loaded reg"] },
+        { "answer": "filter", "tier": "hotfire", "aliases": ["inline filter"] },
+        { "answer": "orifice", "tier": "hotfire", "aliases": ["orifice plate", "flow orifice", "restrictor"] },
+        { "answer": "flex hose", "tier": "hotfire", "aliases": ["hose", "braided hose", "flexible hose"] },
+        { "answer": "manifold", "tier": "hotfire", "aliases": ["manifold block"] },
+        { "answer": "pressure gauge", "tier": "hotfire", "aliases": ["gauge", "pg", "pressure gage"] },
+        { "answer": "needle valve", "tier": "hotfire", "aliases": ["needle"] },
+        { "answer": "rtd", "tier": "hotfire", "aliases": ["resistance temperature detector"] },
+        { "answer": "load cell", "tier": "hotfire", "aliases": ["lc"] },
+        { "answer": "venturi", "tier": "hotfire", "aliases": ["venturi meter", "venturi flow meter"] },
+        { "answer": "excess flow valve", "tier": "deepthrottle", "aliases": ["excess flow"] },
+        { "answer": "pyro valve", "tier": "deepthrottle", "aliases": ["pyrovalve", "squib valve", "pyrotechnic valve"] },
+        { "answer": "pneumatic actuator", "tier": "deepthrottle", "aliases": ["actuator", "pneumatic valve"] },
+        { "answer": "dewar", "tier": "deepthrottle", "aliases": ["cryogenic dewar", "lox dewar"] },
+        { "answer": "cavitating venturi", "tier": "gem", "aliases": ["cavitating venturis", "cav venturi"],
+          "story": "once the throat flow cavitates, the flow rate stops depending on downstream pressure. it's a passive flow controller with no moving parts." }
+      ],
+      "rejections": [
+        { "match": ["pump", "turbopump", "turbo pump"], "message": "not in a pressure-fed system: the gas does the pushing." },
+        { "match": ["engine", "rocket engine"], "message": "that's on there, but name a component." }
+      ]
+    },
+    {
+      "id": "H1-manufacturing-process",
+      "text": "Name a manufacturing process used to make liquid rocket engine parts.",
+      "category": "fabrication",
+      "kind": "single",
+      "answers": [
+        { "answer": "cnc machining", "tier": "vapor", "aliases": ["machining", "cnc", "milling", "cnc milling", "mill"] },
+        { "answer": "3d printing", "tier": "vapor", "aliases": ["additive manufacturing", "additive", "3d print", "3d printed", "am"] },
+        { "answer": "turning", "tier": "nominal", "aliases": ["lathe", "cnc turning", "lathe turning"] },
+        { "answer": "welding", "tier": "nominal", "aliases": ["weld", "tig welding", "mig welding"] },
+        { "answer": "casting", "tier": "nominal", "aliases": ["cast", "sand casting"] },
+        { "answer": "brazing", "tier": "nominal", "aliases": ["braze", "vacuum brazing"] },
+        { "answer": "drilling", "tier": "nominal", "aliases": ["drill"] },
+        { "answer": "waterjet cutting", "tier": "nominal", "aliases": ["waterjet", "water jet", "water jet cutting"] },
+        { "answer": "electrical discharge machining", "tier": "hotfire", "aliases": ["edm", "wire edm", "sinker edm", "electric discharge machining"] },
+        { "answer": "laser powder bed fusion", "tier": "hotfire", "aliases": ["dmls", "slm", "lpbf", "powder bed fusion", "direct metal laser sintering", "selective laser melting"] },
+        { "answer": "spin forming", "tier": "hotfire", "aliases": ["metal spinning", "spinning"] },
+        { "answer": "investment casting", "tier": "hotfire", "aliases": ["lost wax casting", "lost wax"] },
+        { "answer": "directed energy deposition", "tier": "hotfire", "aliases": ["ded"] },
+        { "answer": "laser cutting", "tier": "hotfire", "aliases": ["laser cut"] },
+        { "answer": "explosive forming", "tier": "deepthrottle", "aliases": ["explosion forming"] },
+        { "answer": "diffusion bonding", "tier": "deepthrottle", "aliases": ["diffusion bond"] },
+        { "answer": "hot isostatic pressing", "tier": "deepthrottle", "aliases": ["hip", "hipping"] },
+        { "answer": "chemical milling", "tier": "deepthrottle", "aliases": ["chem milling", "photo etching", "photochemical machining", "chemical etching", "etching"] },
+        { "answer": "electroforming", "tier": "gem", "aliases": ["electrodeposition", "electroformed", "electroform"],
+          "story": "growing a metal shell atom by atom in a plating bath. it's how classic regeneratively cooled chambers got the outer jacket that closes their cooling channels." }
+      ],
+      "rejections": [
+        { "match": ["anodizing", "anodize", "anodising", "painting", "paint", "powder coating"], "message": "that's a surface finish, not how the part gets made." },
+        { "match": ["assembly", "manufacturing"], "message": "be more specific: which process?" }
+      ]
+    },
+    {
+      "id": "I2-dimensionless",
+      "text": "Name a dimensionless number or ratio used in rocket engine or fluid design (ratios count).",
+      "category": "physics",
+      "kind": "single",
+      "answers": [
+        { "answer": "mach number", "tier": "vapor", "aliases": ["mach"] },
+        { "answer": "reynolds number", "tier": "vapor", "aliases": ["reynolds", "re"] },
+        { "answer": "prandtl number", "tier": "nominal", "aliases": ["prandtl", "pr"] },
+        { "answer": "nusselt number", "tier": "nominal", "aliases": ["nusselt", "nu"] },
+        { "answer": "mixture ratio", "tier": "nominal", "aliases": ["o/f", "o/f ratio", "of ratio", "oxidizer fuel ratio", "oxidizer to fuel ratio"] },
+        { "answer": "expansion ratio", "tier": "nominal", "aliases": ["area ratio", "nozzle expansion ratio", "epsilon"] },
+        { "answer": "thrust coefficient", "tier": "nominal", "aliases": ["cf", "thrust coeff"] },
+        { "answer": "specific heat ratio", "tier": "nominal", "aliases": ["gamma", "ratio of specific heats", "heat capacity ratio", "adiabatic index"] },
+        { "answer": "pressure ratio", "tier": "nominal", "aliases": ["chamber pressure ratio", "pc/pe"] },
+        { "answer": "weber number", "tier": "hotfire", "aliases": ["weber", "we"] },
+        { "answer": "strouhal number", "tier": "hotfire", "aliases": ["strouhal", "st"] },
+        { "answer": "stanton number", "tier": "hotfire", "aliases": ["stanton"] },
+        { "answer": "froude number", "tier": "hotfire", "aliases": ["froude", "fr"] },
+        { "answer": "biot number", "tier": "hotfire", "aliases": ["biot", "bi"] },
+        { "answer": "knudsen number", "tier": "hotfire", "aliases": ["knudsen", "kn"] },
+        { "answer": "contraction ratio", "tier": "hotfire", "aliases": ["contraction area ratio"] },
+        { "answer": "discharge coefficient", "tier": "hotfire", "aliases": ["cd", "coefficient of discharge"] },
+        { "answer": "injector stiffness", "tier": "hotfire", "aliases": ["stiffness", "injector pressure drop ratio"] },
+        { "answer": "combustion efficiency", "tier": "hotfire", "aliases": ["c* efficiency", "c star efficiency", "eta c star"] },
+        { "answer": "damkohler number", "tier": "deepthrottle", "aliases": ["damkohler", "da"] },
+        { "answer": "bond number", "tier": "deepthrottle", "aliases": ["bond", "bo", "eotvos number"] },
+        { "answer": "cavitation number", "tier": "deepthrottle", "aliases": ["cavitation index"] },
+        { "answer": "euler number", "tier": "deepthrottle", "aliases": ["euler", "eu"] },
+        { "answer": "lewis number", "tier": "deepthrottle", "aliases": ["lewis", "le"] },
+        { "answer": "grashof number", "tier": "deepthrottle", "aliases": ["grashof", "gr"] },
+        { "answer": "peclet number", "tier": "deepthrottle", "aliases": ["peclet", "pe"] },
+        { "answer": "ohnesorge number", "tier": "gem", "aliases": ["ohnesorge", "oh"],
+          "story": "it weighs viscosity against inertia and surface tension, and predicts how a liquid jet breaks into droplets." }
+      ],
+      "rejections": [
+        { "match": ["specific impulse", "isp"], "message": "isp has units: seconds." },
+        { "match": ["c*", "c star", "characteristic velocity", "cstar"], "message": "that has units (m/s)." },
+        { "match": ["thrust", "chamber pressure", "pc"], "message": "that has units. dimensionless only." }
+      ]
+    },
+    {
+      "id": "F2-pre-hotfire-test",
+      "text": "Name a test you'd run before a liquid engine's first hotfire.",
+      "category": "testops",
+      "kind": "single",
+      "answers": [
+        { "answer": "leak check", "tier": "vapor", "aliases": ["leak test", "leak checking", "leak checks", "snoop test"] },
+        { "answer": "cold flow", "tier": "vapor", "aliases": ["cold flow test", "cold flows"] },
+        { "answer": "hydrostatic proof test", "tier": "nominal", "aliases": ["hydrostatic test", "hydro test", "hydrostatic", "proof test", "hydro"] },
+        { "answer": "pneumatic proof test", "tier": "nominal", "aliases": ["press test", "pressure test", "pneumatic test", "pressure proof", "press proof", "proof pressure test"] },
+        { "answer": "dry run", "tier": "nominal", "aliases": ["valve cycling", "dry cycle", "valve cycle test", "dress rehearsal"] },
+        { "answer": "water flow test", "tier": "nominal", "aliases": ["water flow", "water test", "waterflow"] },
+        { "answer": "igniter test", "tier": "hotfire", "aliases": ["igniter check", "ignition test", "igniter firing"] },
+        { "answer": "ln2 cold flow", "tier": "hotfire", "aliases": ["cryogenic proof", "cryo proof", "liquid nitrogen cold flow", "ln2 test", "cryo test", "cryogenic test"] },
+        { "answer": "injector spray test", "tier": "hotfire", "aliases": ["spray test", "injector water flow", "cd test", "injector flow test", "discharge coefficient test", "injector characterization"] },
+        { "answer": "sensor calibration", "tier": "hotfire", "aliases": ["calibration", "sensor check", "calibrate sensors", "daq check"] },
+        { "answer": "burst test", "tier": "hotfire", "aliases": ["burst"] },
+        { "answer": "wet dress rehearsal", "tier": "hotfire", "aliases": ["wdr", "wet dress"] },
+        { "answer": "abort test", "tier": "deepthrottle", "aliases": ["failsafe test", "fail safe test", "abort check", "e stop test", "emergency stop test"] },
+        { "answer": "regulator lock up test", "tier": "deepthrottle", "aliases": ["lockup test", "regulator lockup", "lock up test", "regulator lockup test"] },
+        { "answer": "chill down test", "tier": "deepthrottle", "aliases": ["chilldown", "chill down", "chilldown test"] },
+        { "answer": "helium leak test", "tier": "deepthrottle", "aliases": ["mass spec leak test", "helium mass spec", "mass spectrometer leak test"] },
+        { "answer": "nvr test", "tier": "deepthrottle", "aliases": ["non volatile residue test", "solvent rinse", "solvent rinse test", "cleanliness verification"] },
+        { "answer": "black light inspection", "tier": "gem", "aliases": ["uv inspection", "black light", "blacklight", "blacklight inspection", "uv light inspection", "ultraviolet inspection", "uv cleanliness inspection"],
+          "story": "many hydrocarbons glow under uv light, so a black light can find the oil that a lox system must never see." }
+      ],
+      "rejections": [
+        { "match": ["hotfire", "hot fire", "static fire", "static fire test"], "message": "that's the main event, not the test before it." },
+        { "match": ["launch", "flight test"], "message": "a little early for that." }
+      ]
+    }
+  ]
+}
