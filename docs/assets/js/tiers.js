@@ -1,4 +1,4 @@
-// Tier, scoring and band constants. See docs/gameplay.md §4 and docs/style-guide.md.
+// Tier, scoring and band constants. See design/gameplay.md §4 and design/style-guide.md.
 
 export const ROUNDS = 7;
 export const BURN_MS = 25_000;      // answering window per prompt

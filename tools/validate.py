@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check a Propillion day file (queue/NNNN.json or site/daily.json) before it's published.
+"""Check a Propillion day file (queue/NNNN.json or docs/daily.json) before it's published.
 
 Usage:
     python3 tools/validate.py queue/0001.json [queue/0002.json ...]
-    python3 tools/validate.py --previous site/daily.json queue/0002.json
+    python3 tools/validate.py --previous docs/daily.json queue/0002.json
 
 Exit code 0 = every file passed. The normalization and fuzzy-distance rules here must
-stay identical to site/assets/js/match.js (see docs/gameplay.md section 3).
+stay identical to docs/assets/js/match.js (see design/gameplay.md section 3).
 """
 import json
 import re
@@ -17,7 +17,7 @@ TIERS = ["vapor", "overexpanded", "nominal", "hotfire", "deepthrottle", "gem"]
 ROUNDS = 7
 
 
-# --- must match site/assets/js/match.js -------------------------------------------
+# --- must match docs/assets/js/match.js -------------------------------------------
 def normalize(text):
     s = unicodedata.normalize("NFKD", str(text))
     s = "".join(ch for ch in s if not unicodedata.combining(ch))

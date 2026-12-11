@@ -1,4 +1,4 @@
-// Propillion: the Daily Flight. docs/gameplay.md + docs/architecture.md.
+// Propillion: the Daily Flight. design/gameplay.md + design/architecture.md.
 import {
   TIERS, TIER_ORDER, TIER_HEIGHT, BANDS, bandFor, ROUNDS, BURN_MS, M_PER_POINT, SPACE_SCORE,
   SCRUB_TYPED, SCRUB_EMPTY,

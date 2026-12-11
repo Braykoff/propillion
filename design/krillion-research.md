@@ -7,7 +7,7 @@ What Krillion is, how its main daily mode plays, and how it looks and sounds. Th
 - The official site, [krillion.io](https://krillion.io), including its [FAQ](https://krillion.io/faq) and [packs](https://krillion.io/packs) pages.
 - The site's own public page scripts and stylesheets, read for UI text, tier definitions, colors, fonts, the share format and the depth markers. Facts sourced this way are marked **(site)**.
 - Third-party guides: [aiidelist](https://aiidelist.com/blog/krillion-game-guide-how-to-play-rare-answers), [MobileSyrup](https://mobilesyrup.com/2026/11/30/trivia-game-krillion-dive-deep-rare-answers), [TechWiser](https://techwiser.com/krillion-answers-today/) and [Beebom](https://beebom.com/puzzle/krillion/).
-- **No screenshots:** the browser extension wasn't connected for this session, so the in-round screen layout below is reconstructed from the page markup and the guides, not from a capture. A good next step is to play one dive and save screenshots of the intro, a round, an answer reveal and the results screen into `docs/reference/`.
+- **No screenshots:** the browser extension wasn't connected for this session, so the in-round screen layout below is reconstructed from the page markup and the guides, not from a capture. A good next step is to play one dive and save screenshots of the intro, a round, an answer reveal and the results screen into `design/reference/`.
 
 ---
 

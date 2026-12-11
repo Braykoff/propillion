@@ -4,7 +4,7 @@
 
 Propillion is a rocket-themed take on the *rarity trivia* format popularized by [Krillion](https://krillion.io). Krillion is a daily web game in which a krill dives toward the ocean floor, and the more obscure your answer, the deeper it sinks. Propillion keeps that core loop and flips the direction. A liquid rocket climbs from the launch pad toward the Kármán line, and the rarer your answer, the higher it flies.
 
-The prompts are about **liquid rocket engines and the work around them**: propellants and cryogenics, pressure-fed feed systems, injectors, chambers and nozzles, plumbing and P&IDs, ground support equipment, instrumentation and DAQ, test operations, safety, fabrication, and the physics underneath. Every prompt asks for *kinds* of things (a type of valve, a part of an engine, an injector element), never proper names of particular engines, rockets or people. The audience is a university liquid-rocketry team: brand-new members and veterans playing the same seven prompts. The questions draw on the *kinds of things such a team does*, never on one team's internal details. (Berkeley STAR's LE4 program is the reference point. See [`docs/question-writing.md`](docs/question-writing.md#star-relevance-policy).)
+The prompts are about **liquid rocket engines and the work around them**: propellants and cryogenics, pressure-fed feed systems, injectors, chambers and nozzles, plumbing and P&IDs, ground support equipment, instrumentation and DAQ, test operations, safety, fabrication, and the physics underneath. Every prompt asks for *kinds* of things (a type of valve, a part of an engine, an injector element), never proper names of particular engines, rockets or people. The audience is a university liquid-rocketry team: brand-new members and veterans playing the same seven prompts. The questions draw on the *kinds of things such a team does*, never on one team's internal details. (Berkeley STAR's LE4 program is the reference point. See [`design/question-writing.md`](design/question-writing.md#star-relevance-policy).)
 
 > **Status:** first playable build. The Daily Flight runs end to end as a static site: intro, 7 timed prompts, answer matching with typo corrections, scoring, the launch-to-space scene, results, stats and sharing.
 >
@@ -13,7 +13,7 @@ The prompts are about **liquid rocket engines and the work around them**: propel
 ## Run it locally
 
 ```sh
-python3 tools/serve.py          # http://localhost:8000/  (serves site/, caching off)
+python3 tools/serve.py          # http://localhost:8000/  (serves docs/, caching off)
 ```
 
 No build step and no dependencies: plain HTML, CSS and JS modules, with fonts and art bundled. To reset your local progress, clear the site data for `localhost:8000` (or run `localStorage.clear()` in the browser console).
@@ -22,28 +22,34 @@ No build step and no dependencies: plain HTML, CSS and JS modules, with fonts an
 
 | Path | What it is |
 | --- | --- |
-| `site/` | **The deployable static site.** Publish this folder and nothing else. |
-| `site/index.html` | The page: HUD, intro, play, results, help and settings dialogs |
-| `site/daily.json` | Today's flight (replaced daily; see below) |
-| `site/assets/js/` | `main.js` (game flow), `match.js` (normalization and fuzzy matching), `scene.js` (canvas sky, rocket, altitude ladder), `sprites.js` (pixel art), `audio.js` (synthesized sounds), `storage.js` (localStorage), `tiers.js` (tiers, bands, timings), `config.js` (feedback link and data URL) |
-| `site/assets/css/style.css` | All styles |
-| `site/assets/fonts/` | Silkscreen and IBM Plex Mono (SIL OFL, licenses included) |
-| `site/_headers` | Cache rule for `daily.json` on Cloudflare Pages or Netlify |
+| `docs/` | **The static site, served by GitHub Pages.** Everything the browser needs, and nothing else. (It's named `docs/` because that's the folder GitHub Pages can serve from.) |
+| `docs/index.html` | The page: HUD, intro, play, results, help and settings dialogs |
+| `docs/daily.json` | Today's flight (replaced daily; see below) |
+| `docs/assets/js/` | `main.js` (game flow), `match.js` (normalization and fuzzy matching), `scene.js` (canvas sky, rocket, altitude ladder), `sprites.js` (pixel art), `audio.js` (synthesized sounds), `storage.js` (localStorage), `tiers.js` (tiers, bands, timings), `config.js` (feedback link and data URL) |
+| `docs/assets/css/style.css` | All styles |
+| `docs/assets/fonts/` | Silkscreen and IBM Plex Mono (SIL OFL, licenses included) |
+| `docs/.nojekyll` | Tells GitHub Pages to serve the files as-is, without Jekyll |
 | `queue/NNNN.json` | **Private** prompt queue, one file per flight. Never deployed. |
-| `tools/validate.py` | Checks a day file against every rule in [`docs/architecture.md`](docs/architecture.md#rules-a-file-must-pass-before-its-published) |
-| `tools/rollout.py` | Validates the next queue file and copies it to `site/daily.json` |
+| `tools/validate.py` | Checks a day file against every rule in [`design/architecture.md`](design/architecture.md#rules-a-file-must-pass-before-its-published) |
+| `tools/rollout.py` | Validates the next queue file and copies it to `docs/daily.json` |
 | `tools/serve.py` | The local dev server |
-| `docs/` | The design docs (below) |
+| `design/` | The design docs (below). Not part of the site. |
+
+## Hosting (GitHub Pages)
+
+The site is the `docs/` folder on `main`, served by GitHub Pages with no build step and no GitHub Action. To turn it on once: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder: `/docs` → Save.** The game then lives at `https://<user>.github.io/propillion/`. Every push to `main` that changes `docs/` redeploys it.
+
+All paths in the site are relative, so it works under the `/propillion/` subpath. GitHub Pages caches files for about 10 minutes and that can't be configured. The game fetches `daily.json` with `no-store`, but a new day can still take up to about 10 minutes to reach everyone after the push.
 
 ## The daily routine
 
 ```sh
 python3 tools/validate.py queue/0002.json    # check a queued day any time
-python3 tools/rollout.py                     # at 00:00 PT: next queue file -> site/daily.json
-# then deploy site/
+python3 tools/rollout.py                     # at 00:00 PT: next queue file -> docs/daily.json
+git add docs/daily.json && git commit -m "Flight N" && git push   # Pages redeploys in a minute or two
 ```
 
-`rollout.py` refuses to publish a file that fails validation, for example one with two gems, a missing story, a skipped flight number, or two answers in different tiers that are one typo apart. To write a new day, copy `queue/0001.json`, follow [`docs/question-writing.md`](docs/question-writing.md), and run the validator.
+`rollout.py` refuses to publish a file that fails validation, for example one with two gems, a missing story, a skipped flight number, or two answers in different tiers that are one typo apart. To write a new day, copy `queue/0001.json`, follow [`design/question-writing.md`](design/question-writing.md), and run the validator.
 
 ---
 
@@ -80,7 +86,7 @@ python3 tools/rollout.py                     # at 00:00 PT: next queue file -> s
 - **Honor code.** Anyone can open `daily.json` and read the answers. We trust players not to. Only *today's* file is ever published, and the queue of future days is never deployed.
 - **Only today's flight is playable.** Once you've flown it, you see your results until the next file rolls out.
 
-Details: [`docs/architecture.md`](docs/architecture.md).
+Details: [`design/architecture.md`](design/architecture.md).
 
 ---
 
@@ -88,12 +94,12 @@ Details: [`docs/architecture.md`](docs/architecture.md).
 
 | Doc | What's in it |
 | --- | --- |
-| [`docs/krillion-research.md`](docs/krillion-research.md) | What Krillion actually is and does: the loop, timer, tiers and points, answer matching, how rarity is decided, the results screen, share format, visual and sound style, and UI copy. Includes sources, and what was verified versus inferred. |
-| [`docs/architecture.md`](docs/architecture.md) | The static build: the `daily.json` format and its pre-publish checks, the daily roll-out and caching, the client load sequence, browser-storage keys, the honor code, and failure modes. |
-| [`docs/gameplay.md`](docs/gameplay.md) | The Propillion game spec: the Daily Flight loop, the round state machine, answer validation and corrections, scoring and altitude, score bands, the results screen, stats, sharing, persistence, settings, and what's deliberately not included. |
-| [`docs/style-guide.md`](docs/style-guide.md) | Look, sound and voice: palette, type, the launch-to-space scene, altitude markers, tier colors, HUD layout, animation, sound cues, the full UI copy deck, and originality guardrails (how we stay a *genre sibling* of Krillion rather than a reskin). |
-| [`docs/question-writing.md`](docs/question-writing.md) | How to write and tier prompts: prompt types, the "floor and ceiling" rule, answer-set curation, aliases, the tier rubric, choosing the gem, composing a daily set, and the STAR-relevance policy. |
-| [`docs/sample-prompts.md`](docs/sample-prompts.md) | 31 example prompts across 10 categories (all common-noun categories), each with expected answers per tier, aliases, near-misses and validation notes, plus one fully worked sample Daily Flight. |
+| [`design/krillion-research.md`](design/krillion-research.md) | What Krillion actually is and does: the loop, timer, tiers and points, answer matching, how rarity is decided, the results screen, share format, visual and sound style, and UI copy. Includes sources, and what was verified versus inferred. |
+| [`design/architecture.md`](design/architecture.md) | The static build: the `daily.json` format and its pre-publish checks, the daily roll-out and caching, the client load sequence, browser-storage keys, the honor code, and failure modes. |
+| [`design/gameplay.md`](design/gameplay.md) | The Propillion game spec: the Daily Flight loop, the round state machine, answer validation and corrections, scoring and altitude, score bands, the results screen, stats, sharing, persistence, settings, and what's deliberately not included. |
+| [`design/style-guide.md`](design/style-guide.md) | Look, sound and voice: palette, type, the launch-to-space scene, altitude markers, tier colors, HUD layout, animation, sound cues, the full UI copy deck, and originality guardrails (how we stay a *genre sibling* of Krillion rather than a reskin). |
+| [`design/question-writing.md`](design/question-writing.md) | How to write and tier prompts: prompt types, the "floor and ceiling" rule, answer-set curation, aliases, the tier rubric, choosing the gem, composing a daily set, and the STAR-relevance policy. |
+| [`design/sample-prompts.md`](design/sample-prompts.md) | 31 example prompts across 10 categories (all common-noun categories), each with expected answers per tier, aliases, near-misses and validation notes, plus one fully worked sample Daily Flight. |
 
 ---
 
@@ -105,16 +111,15 @@ Details: [`docs/architecture.md`](docs/architecture.md).
 4. **About the craft, not the club.** Prompts cover what liquid-rocket teams *do*, never one team's internal tags, numbers or people.
 5. **Common nouns, not proper nouns.** "Name a type of valve", never "name an engine". The one possible exception is STAR's own engine names, if there are ever enough of them to tier.
 6. **Daily, short and shareable.** About 3 minutes a day, one shot, and a spoiler-free grid of colored squares for the group chat.
-7. **Our own identity.** Same genre as Krillion, but with original art, copy, tier names, palette and theme (see [originality guardrails](docs/style-guide.md#originality-guardrails)).
+7. **Our own identity.** Same genre as Krillion, but with original art, copy, tier names, palette and theme (see [originality guardrails](design/style-guide.md#originality-guardrails)).
 
 ---
 
 ## Open decisions (to settle before building)
 
 - **Daily roll-out.** `tools/rollout.py` does the copy-and-check. Should it run by hand or from a scheduled job (CI cron) at 00:00 America/Los_Angeles? Where does the private `queue/` live (it must not be in the deployed folder)?
-- **Static host.** Cloudflare Pages, GitHub Pages or something else? It must allow a short cache lifetime on `daily.json`.
 - **Units.** Metric is the default, and a feet option is built into Settings. Which should be the default?
-- **Feedback channel.** Where does "think we missed an answer? tell us" point: a form, an email address or a team channel? Set it in `site/assets/js/config.js`. The link stays hidden until it's set.
+- **Feedback channel.** Where does "think we missed an answer? tell us" point: a form, an email address or a team channel? Set it in `docs/assets/js/config.js`. The link stays hidden until it's set.
 - **Content pipeline.** Who writes prompts, who verifies them (two-person rule), and how far ahead the queue runs.
 
-Settled: no backend (static site plus browser storage), honor-code answers in `daily.json`, curator-assigned tiers only, and no modes beyond the daily 7.
+Settled: no backend (static site plus browser storage), hosted on GitHub Pages from `docs/`, honor-code answers in `daily.json`, curator-assigned tiers only, and no modes beyond the daily 7.

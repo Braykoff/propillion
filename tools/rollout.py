@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Roll out the next day: validate queue/<next>.json and copy it to site/daily.json.
+"""Roll out the next day: validate queue/<next>.json and copy it to docs/daily.json.
 
 Usage:
-    python3 tools/rollout.py            # next flight after the current site/daily.json
+    python3 tools/rollout.py            # next flight after the current docs/daily.json
     python3 tools/rollout.py --flight 1 # a specific flight (e.g. the very first one)
 
 Run it at the planned time (00:00 America/Los_Angeles) by hand or from a scheduled job,
-then deploy the site/ folder. The queue/ folder itself is never deployed.
+then deploy the docs/ folder. The queue/ folder itself is never deployed.
 """
 import json
 import os
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from validate import check_day  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DAILY = os.path.join(ROOT, "site", "daily.json")
+DAILY = os.path.join(ROOT, "docs", "daily.json")
 QUEUE = os.path.join(ROOT, "queue")
 
 
@@ -52,7 +52,7 @@ def main(argv):
     tmp = DAILY + ".tmp"
     shutil.copyfile(src, tmp)
     os.replace(tmp, DAILY)
-    print(f"rolled out flight {flight}: {os.path.relpath(src, ROOT)} -> site/daily.json")
+    print(f"rolled out flight {flight}: {os.path.relpath(src, ROOT)} -> docs/daily.json")
     return 0
 
 

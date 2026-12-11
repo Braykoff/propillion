@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local dev server for Propillion: serves site/ with caching disabled.
+"""Local dev server for Propillion: serves docs/ with caching disabled.
 
 Usage:
     python3 tools/serve.py [port]      # default 8000, binds to 127.0.0.1 only
@@ -9,7 +9,7 @@ import http.server
 import os
 import sys
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):

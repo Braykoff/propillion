@@ -17,7 +17,7 @@ Propillion is a **completely static site**: a handful of HTML, CSS, JS and image
 
 `daily.json` contains today's prompts **and every accepted answer with its tier**, so anyone who opens the file can see them. That's a deliberate trade-off for a team game with no server: **Propillion runs on the honor code.**
 
-- The intro screen says so: *"honor code: the answers are out there. don't look. fly clean."*
+- The results page says so: *"honor code: the answers are out there. don't look. fly clean."*
 - Don't bother obfuscating the file. It would only stop honest people from fixing typos.
 - What's actually protected: **only today's file is ever published.** Future days stay in the prompt queue, which never goes on the static host. Nobody can see tomorrow's prompts, honestly or otherwise.
 
@@ -29,7 +29,7 @@ Propillion is a **completely static site**: a handful of HTML, CSS, JS and image
 | `assets/` | Scripts, styles, fonts, sprites, scene art |
 | `daily.json` | **Today's flight**: flight number, date, the 7 prompts, all accepted answers. Replaced daily. |
 
-Any static host works (Cloudflare Pages, GitHub Pages, Netlify, an S3 bucket). The site must also work when served from a subfolder, so use relative paths.
+The host is **GitHub Pages**, serving the repo's `docs/` folder from `main` (a `.nojekyll` file turns off Jekyll). The site is served from a subpath (`/propillion/`), so every path in it is relative.
 
 ## `daily.json`
 
@@ -123,15 +123,15 @@ These checks should be a script that runs before every update. Writing that scri
 2. **Roll-out**, once a day, at the planned time (00:00 America/Los_Angeles):
    - Copy the next queue file to `daily.json`.
    - Run the checks above.
-   - Deploy.
+   - Commit and push `docs/daily.json`. GitHub Pages redeploys on its own.
 
-   This can be manual (someone commits it) or a scheduled job (a CI cron that copies the file, validates it and deploys). If a roll-out is late, nothing breaks: players see yesterday's flight (already played) and the "next flight is on its way…" countdown.
+   This can be manual (someone runs `tools/rollout.py`, commits and pushes) or a scheduled job (a GitHub Actions cron that does the same). If a roll-out is late, nothing breaks: players see yesterday's flight (already played) and the "next flight is on its way…" countdown.
 3. **Fixing a live day:** if a valid answer is missing, add it to `daily.json` and redeploy the same `flight` number. Players who haven't started yet get the fix. Players already mid-flight or finished keep their snapshot, and the day isn't re-scored.
 
 ### Caching
 
-- Serve `daily.json` with a short cache lifetime (e.g., `Cache-Control: max-age=60`), and have the client fetch it with `cache: "no-store"`. A stale cached file is the main way players would end up on the wrong day.
-- The page and its assets can be cached as long as you like (use content-hashed filenames).
+- GitHub Pages sends `Cache-Control: max-age=600` on everything and doesn't let you change it. The client fetches `daily.json` with `cache: "no-store"`, which skips the browser cache, but the CDN can still serve the old file for up to about 10 minutes after a push. Push the roll-out a little before the planned time if that matters.
+- Because the flight number in the file (not the clock) identifies the day, a late file only delays the new flight. It never breaks a streak.
 
 ## Client load sequence
 

@@ -1,4 +1,4 @@
-// The launch-to-space backdrop. docs/style-guide.md "The scene" and "Altitude ladder".
+// The launch-to-space backdrop. design/style-guide.md "The scene" and "Altitude ladder".
 // World art is drawn on a low-res canvas (#sky) that CSS scales up with crisp pixels;
 // marker text is drawn on a full-res overlay (#fx).
 import { drawMap, ROCKET_MAP, ROCKET_PALETTE, ROCKET_GOLD, ROCKET_W, ROCKET_H } from './sprites.js';

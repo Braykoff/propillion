@@ -1,4 +1,4 @@
-// Synthesized sound cues (WebAudio, no files). docs/style-guide.md "Sound".
+// Synthesized sound cues (WebAudio, no files). design/style-guide.md "Sound".
 export class Sfx {
   constructor() {
     this.ctx = null;

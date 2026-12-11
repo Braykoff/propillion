@@ -1,4 +1,4 @@
-// Answer normalization and matching. docs/gameplay.md §3.
+// Answer normalization and matching. design/gameplay.md §3.
 // Keep normalize(), loose() and fuzzyLimit() identical to tools/validate.py.
 
 export function normalize(text) {

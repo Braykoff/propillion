@@ -1,4 +1,4 @@
-// Browser storage. docs/architecture.md "Browser storage".
+// Browser storage. design/architecture.md "Browser storage".
 const PREFIX = 'propillion:v1:';
 const KEY = { current: PREFIX + 'current', flights: PREFIX + 'flights', settings: PREFIX + 'settings' };
 
